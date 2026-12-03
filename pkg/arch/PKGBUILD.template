@@ -1,4 +1,4 @@
-# Maintainer: Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 
 pkgname=hsh
 pkgver={{VERSION}}

@@ -9,7 +9,7 @@ readme      = "README.md"
 # aws-lc-rs with the FIPS sub-build would otherwise require the FIPS
 # toolchain (Go + CMake + clang) for every `cargo build --workspace`
 # invocation. See ../../Cargo.toml and doc/FIPS.md.
-authors       = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>", "The Hash (HSH) library contributors"]
+authors       = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>", "The Hash (HSH) library contributors"]
 edition       = "2021"
 rust-version  = "1.89"
 license       = "MIT OR Apache-2.0"
