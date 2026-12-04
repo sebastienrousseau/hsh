@@ -11,7 +11,7 @@ members  = ["crates/hsh", "crates/hsh-cli", "crates/hsh-digest", "crates/hsh-kms
 exclude  = ["fuzz", "crates/hsh-backend-awslc"]
 
 [workspace.package]
-authors       = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>", "The Hash (HSH) library contributors"]
+authors       = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>", "The Hash (HSH) library contributors"]
 edition       = "2021"
 rust-version  = "1.89"
 license       = "MIT OR Apache-2.0"

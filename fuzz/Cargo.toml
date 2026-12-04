@@ -2,7 +2,7 @@
 name        = "hsh-fuzz"
 version     = "0.0.0"
 description = "Fuzzing harnesses for hsh. Run via `cargo +nightly fuzz run <target>`."
-authors     = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors     = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 license     = "MIT OR Apache-2.0"
 publish     = false
 edition     = "2021"

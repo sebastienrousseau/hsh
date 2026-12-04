@@ -356,6 +356,12 @@ criteria = "safe-to-run"
 delta = "0.2.14 -> 0.2.17"
 notes = "Delta 0.2.14 -> 0.2.17 (43 files, +1152/-582; 26 .rs files): unsafe-mentioning lines +2/-2; no build.rs; no dependency added or dropped. Read the unsafe hunks before certifying."
 
+[[audits.pin-project-lite]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-run"
+delta = "0.2.17 -> 0.2.19"
+notes = "Delta reviewed with Claude Code at the maintainer's direction. The library change is confined to the macro_rules in src/lib.rs: stricter compile-time checks that reject project_replace with PinnedDrop, a handwritten Drop when PinnedDrop is cfg-disabled, PinnedDrop for a different type, and unsupported names in #[project(!Unpin)] (the 0.2.19 changelog). The existing Pin::new_unchecked in the generated drop moved unchanged; the new unsafe marker trait GeneratedDrop has no runtime behaviour. No build.rs, no new runtime dependency (dev-dependencies only: +build-context, -rustversion), no I/O, env, process or network use."
+
 [[audits.plotters]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-run"

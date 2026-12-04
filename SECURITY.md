@@ -20,7 +20,6 @@ support window will follow the policy in
 **Please do not file public issues for security reports.**
 
 - **Preferred channel:** [GitHub private security advisory](https://github.com/sebastienrousseau/hsh/security/advisories/new).
-- **Email fallback:** <sebastian.rousseau@gmail.com>, subject prefix `[hsh-security]`.
 - Please include: affected version(s), a minimal reproducer, the
   impact you see, and any suggested remediation.
 

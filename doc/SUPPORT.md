@@ -77,6 +77,6 @@ For panics, include the full backtrace
 
 For anything that doesn't fit the channels above:
 
-- **Email**: <sebastian.rousseau@gmail.com>
+- **Private report**: [GitHub private reporting](https://github.com/sebastienrousseau/hsh/security/advisories/new)
 - **Subject prefix** for routing: `[hsh]`, `[hsh-security]`,
   `[hsh-cli]`, `[hsh-kms]`, `[hsh-digest]`.

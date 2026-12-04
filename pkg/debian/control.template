@@ -1,7 +1,7 @@
 Package: hsh
 Version: {{VERSION}}
 Architecture: {{ARCH}}
-Maintainer: Sebastien Rousseau <sebastian.rousseau@gmail.com>
+Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 Depends: libc6 (>= 2.31)
 Homepage: https://github.com/sebastienrousseau/hsh
 Description: Enterprise password hashing for the command line.
