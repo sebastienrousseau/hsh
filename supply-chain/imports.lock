@@ -44,8 +44,8 @@ user-login = "epage"
 user-name = "Ed Page"
 
 [[publisher.anyhow]]
-version = "1.0.104"
-when = "2026-07-18"
+version = "1.0.105"
+when = "2026-11-23"
 user-id = 3618
 user-login = "dtolnay"
 user-name = "David Tolnay"
@@ -98,15 +98,15 @@ user-login = "emilio"
 user-name = "Emilio Cobos Álvarez"
 
 [[publisher.clap]]
-version = "4.6.9"
-when = "2026-11-20"
+version = "4.6.10"
+when = "2026-11-24"
 user-id = 6743
 user-login = "epage"
 user-name = "Ed Page"
 
 [[publisher.clap_builder]]
-version = "4.6.7"
-when = "2026-09-14"
+version = "4.6.10"
+when = "2026-11-24"
 user-id = 6743
 user-login = "epage"
 user-name = "Ed Page"
@@ -362,8 +362,8 @@ user-login = "dtolnay"
 user-name = "David Tolnay"
 
 [[publisher.sha2]]
-version = "0.11.1"
-when = "2026-10-12"
+version = "0.11.3"
+when = "2026-11-30"
 trusted-publisher = "github:RustCrypto/hashes"
 
 [[publisher.sha3]]
