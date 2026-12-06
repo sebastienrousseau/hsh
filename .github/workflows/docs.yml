@@ -1,24 +1,17 @@
 name: Docs
 
-# Build rustdoc and publish to the `gh-pages` branch (served at
-# https://doc.hshlib.com via the CNAME on the Pages settings page).
-#
-# Runs on:
-#   - every tag push (so the canonical release docs are always live)
-#   - every push to `main` (so the latest-on-main docs are fresh)
-#   - manual workflow_dispatch (rebuild without a push)
-#
-# The Pages config on this repo is `build_type: legacy` with source
-# `gh-pages` branch / path `/`, so the deploy step here just commits
-# the generated `target/doc/` tree to that branch and lets GitHub
-# Pages pick it up.
+# `Build rustdoc` is the strict doc gate (warnings and broken intra-doc
+# links fail it). The `docs` job publishes the API docs to
+# https://docs.hshlib.com on Cloudflare Workers through the shared
+# pipelines docs.yml: main deploys production, other pushed branches a
+# workers.dev preview, pull requests build only.
 
 on:
   push:
-    tags:
-      - "v[0-9]+.[0-9]+.[0-9]+*"
     branches:
       - main
+      - "feat/**"
+  pull_request:
   workflow_dispatch:
 
 concurrency:
@@ -28,16 +21,16 @@ concurrency:
 permissions: {}
 
 jobs:
-  build-and-deploy:
-    name: Build rustdoc and deploy to gh-pages
+  build:
+    name: Build rustdoc
     runs-on: ubuntu-latest
     permissions:
-      contents: write       # required to push to gh-pages branch
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: true
+          persist-credentials: false
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
@@ -48,29 +41,21 @@ jobs:
         env:
           RUSTDOCFLAGS: "-D warnings -D rustdoc::broken-intra-doc-links"
         run: cargo doc --workspace --all-features --no-deps
-      - name: Drop a top-level index.html that redirects to the core crate
-        # `cargo doc` produces target/doc/<crate>/index.html files per
-        # crate but no root index. Without this redirect, opening
-        # https://doc.hshlib.com/ lands on a directory listing.
-        run: |
-          cat > target/doc/index.html <<'HTML'
-          <!doctype html>
-          <meta charset="utf-8">
-          <title>hsh — documentation</title>
-          <meta http-equiv="refresh" content="0; url=hsh/">
-          <link rel="canonical" href="hsh/">
-          <p>Redirecting to <a href="hsh/">hsh/</a>…</p>
-          HTML
-      - name: Restore CNAME so the custom domain isn't wiped on each deploy
-        run: echo "doc.hshlib.com" > target/doc/CNAME
-      - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./target/doc
-          publish_branch: gh-pages
-          force_orphan: true     # always replace gh-pages tip — no history bloat
-          enable_jekyll: false   # Pages Jekyll defaults break /_*/ paths in rustdoc
-          user_name: "github-actions[bot]"
-          user_email: "41898282+github-actions[bot]@users.noreply.github.com"
-          commit_message: "docs: deploy rustdoc for ${{ github.sha }}"
+
+  docs:
+    name: docs
+    # docs.yml's GitHub Pages job asks for pages and id-token write, and
+    # GitHub checks that at startup even though host: cloudflare skips
+    # the job.
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@main
+    with:
+      type: rust
+      redirect-crate: hsh
+      host: cloudflare
+      domain: docs.hshlib.com
+    secrets: inherit

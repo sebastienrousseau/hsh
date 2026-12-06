@@ -4,6 +4,8 @@
 /output/
 /public/
 /target/
+# A crate built from its own directory leaves target/ beside its manifest.
+target/
 build
 Icon?
 src/.DS_Store

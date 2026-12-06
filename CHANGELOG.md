@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **The API docs move to docs.hshlib.com**, on Cloudflare Workers
+  instead of GitHub Pages, through the shared `docs.yml` with `host:
+  cloudflare`. `/` and `/hsh` answer with a 301 to `/hsh/index.html`,
+  every page gets security headers, a missing page gets a 404 status,
+  and doc.hshlib.com answers with a 301 to the same path on
+  docs.hshlib.com.
+
 ## [0.0.14] - 2026-11-26
 
 0.0.14 is the first release since 0.0.10 to publish all five crates to

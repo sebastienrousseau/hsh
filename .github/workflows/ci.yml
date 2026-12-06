@@ -99,17 +99,6 @@ jobs:
         with:
           fail-on-severity: moderate
 
-  docs:
-    if: github.ref == 'refs/heads/main'
-    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@3f9978aba68e59da1bd5a58d12fbaf142679fe5f # main
-    permissions:
-      contents: write
-      pages: write
-      id-token: write
-    with:
-      type: rust
-      redirect-crate: hsh
-
   fuzz-targets-build:
     name: Fuzz targets compile
     # The fuzz crate is its own workspace, so nothing in this pipeline
