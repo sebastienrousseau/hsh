@@ -54,7 +54,9 @@ jobs:
     name: Miri (full sweep, weekly)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # The weekly sweep outgrew 90 minutes: the last runs were cancelled
+    # at the limit. GitHub's own ceiling for a job is 360.
+    timeout-minutes: 180
     permissions:
       contents: read
     steps:

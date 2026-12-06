@@ -21,6 +21,9 @@ categories              = ["authentication", "command-line-utilities", "cryptogr
 [[bin]]
 name = "hsh"
 path = "src/main.rs"
+# The library is `hsh` too: documenting both made `cargo doc --workspace`
+# write target/doc/hsh/ twice, and the two rustdoc runs raced.
+doc = false
 
 [dev-dependencies]
 # Snapshot testing for the CLI's human-readable output.

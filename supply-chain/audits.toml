@@ -72,6 +72,11 @@ criteria = "safe-to-deploy"
 version = "1.8.7"
 notes = "Full audit of blake3 1.8.7 (80 files, 20 .rs files, 9474 lines of Rust): 239 lines mention unsafe (most in src/rust_sse2.rs: 56, src/rust_sse41.rs: 54, src/rust_avx2.rs: 39, src/wasm32_simd.rs: 26, src/platform.rs: 13); build.rs PRESENT (runs at build time: read it); dependencies: arrayvec, cc, cfg-if, constant_time_eq, cpufeatures, digest, memmap2, rayon-core, serde, zeroize."
 
+[[audits.blake3]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.8.7 -> 1.8.9"
+
 [[audits.block-buffer]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
@@ -129,6 +134,11 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "0.2.4 -> 0.4.2"
 notes = "Delta 0.2.4 -> 0.4.2 (17 files, +2327/-130; 13 .rs files): unsafe-mentioning lines +55/-3; no build.rs; no dependency added or dropped. Read the unsafe hunks before certifying."
+
+[[audits.constant_time_eq]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "0.4.2 -> 0.6.2"
 
 [[audits.cpufeatures]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
