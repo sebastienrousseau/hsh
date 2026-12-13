@@ -471,6 +471,12 @@ criteria = "safe-to-deploy"
 version = "0.11.0"
 notes = "Full audit of scrypt 0.11.0 (14 files, 7 .rs files, 584 lines of Rust): 0 lines mention unsafe; no build.rs; dependencies: password-hash, pbkdf2, salsa20, sha2."
 
+[[audits.serde_json]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.154 -> 1.0.157"
+notes = "Delta 1.0.154 -> 1.0.157: security release fixing RUSTSEC-2026-0649 (RawValue map validation via ignore_raw_value and patch-versioned __private module in build.rs) and RUSTSEC-2026-0650 (iterative heap-stack Value deserialization); zero new unsafe blocks, no dependency changes."
+
 [[audits.sha2]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
