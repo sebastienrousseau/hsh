@@ -19,14 +19,14 @@
 //!
 //! This wrapper **rejects** any password longer than 72 bytes by default.
 //! Callers that genuinely need to support longer inputs must opt in to a
-//! pre-hash via [`BcryptParams::with_prehash`](crate::algorithms::bcrypt::BcryptParams::with_prehash).
+//! pre-hash via [`BcryptParams::with_prehash`].
 //!
 //! ## Storage format when a pre-hash is configured
 //!
 //! Bcrypt's MCF (`$2b$<cost>$<salt+hash>`) has no parameter slot for a
 //! pre-hash marker, so [`crate::api::hash`] wraps the MCF in the
 //! `hsh-bcrypt-sha256:<mcf>` envelope when
-//! [`PrehashAlgorithm::Sha256`](crate::algorithms::bcrypt::PrehashAlgorithm::Sha256)
+//! [`PrehashAlgorithm::Sha256`]
 //! is set on the [`crate::policy::Policy`]. The envelope round-trips
 //! through [`crate::api::verify_and_upgrade`], which routes the password
 //! through the same pre-hash before comparing — without the envelope the
