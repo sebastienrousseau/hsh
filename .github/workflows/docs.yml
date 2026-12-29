@@ -57,5 +57,6 @@ jobs:
       type: rust
       redirect-crate: hsh
       host: cloudflare
+      worker-name: hshlib-docs
       domain: docs.hshlib.com
     secrets: inherit
